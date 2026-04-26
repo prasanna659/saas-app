@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "8d0d9d18-8e5d-4a10-b33c-2d6b5f8a1f5a",
+    "name": "SaaS Manager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "subscriptionId", "value": "" },
+    { "key": "vendorId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (org + admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orgName\": \"Acme Inc\",\n  \"orgDomain\": \"acme.com\",\n  \"orgPlan\": \"PRO\",\n  \"name\": \"Admin\",\n  \"email\": \"admin@acme.com\",\n  \"password\": \"Admin123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@acme.com\",\n  \"password\": \"Admin123!\"\n}" }
+          }
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/refresh", "host": ["{{baseUrl}}"], "path": ["api", "auth", "refresh"] },
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/logout", "host": ["{{baseUrl}}"], "path": ["api", "auth", "logout"] },
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/subscriptions", "host": ["{{baseUrl}}"], "path": ["api", "subscriptions"] }
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/subscriptions", "host": ["{{baseUrl}}"], "path": ["api", "subscriptions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toolName\": \"Figma\",\n  \"vendorId\": null,\n  \"category\": \"Design\",\n  \"status\": \"ACTIVE\",\n  \"billingCycle\": \"MONTHLY\",\n  \"cost\": 500,\n  \"currency\": \"USD\",\n  \"seatsTotal\": 20,\n  \"seatsUsed\": 8,\n  \"startDate\": null,\n  \"renewalDate\": \"2026-06-01\",\n  \"notes\": \"Design team\",\n  \"department\": \"Design\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Expiring soon",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/expiring-soon?days=30",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "expiring-soon"],
+              "query": [{ "key": "days", "value": "30" }]
+            }
+          }
+        },
+        {
+          "name": "Underutilized",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/subscriptions/underutilized", "host": ["{{baseUrl}}"], "path": ["api", "subscriptions", "underutilized"] }
+          }
+        },
+        {
+          "name": "Patch status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/subscriptions/{{subscriptionId}}/status", "host": ["{{baseUrl}}"], "path": ["api", "subscriptions", "{{subscriptionId}}", "status"] },
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CANCELLED\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vendors",
+      "item": [
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/vendors", "host": ["{{baseUrl}}"], "path": ["api", "vendors"] }
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/vendors", "host": ["{{baseUrl}}"], "path": ["api", "vendors"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Slack\",\n  \"website\": \"https://slack.com\",\n  \"supportEmail\": \"support@slack.com\",\n  \"contractUrl\": null,\n  \"slaDetails\": null,\n  \"contractEndDate\": \"2026-12-31\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Total spend",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/analytics/total-spend?currency=USD", "host": ["{{baseUrl}}"], "path": ["api", "analytics", "total-spend"], "query": [{ "key": "currency", "value": "USD" }] }
+          }
+        },
+        {
+          "name": "Spend trend",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/analytics/spend-trend", "host": ["{{baseUrl}}"], "path": ["api", "analytics", "spend-trend"] }
+          }
+        },
+        {
+          "name": "ROI",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/analytics/roi", "host": ["{{baseUrl}}"], "path": ["api", "analytics", "roi"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "List unread",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/alerts", "host": ["{{baseUrl}}"], "path": ["api", "alerts"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/ai/chat", "host": ["{{baseUrl}}"], "path": ["api", "ai", "chat"] },
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"Which tools are expiring in the next 30 days?\"\n}" }
+          }
+        },
+        {
+          "name": "Optimize",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/ai/optimize", "host": ["{{baseUrl}}"], "path": ["api", "ai", "optimize"] },
+            "body": { "mode": "raw", "raw": "{\n  \"includeSpendHistory\": false\n}" }
+          }
+        },
+        {
+          "name": "Categorize",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/ai/categorize", "host": ["{{baseUrl}}"], "path": ["api", "ai", "categorize"] },
+            "body": { "mode": "raw", "raw": "{\n  \"toolName\": \"Datadog\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Subscriptions CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/export/subscriptions.csv", "host": ["{{baseUrl}}"], "path": ["api", "export", "subscriptions.csv"] }
+          }
+        },
+        {
+          "name": "Spend report PDF",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/export/spend-report.pdf", "host": ["{{baseUrl}}"], "path": ["api", "export", "spend-report.pdf"] }
+          }
+        }
+      ]
+    }
+  ]
+}
+
